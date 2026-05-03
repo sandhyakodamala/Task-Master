@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Task Master • JS Productivity App</title>
+  <title>Task Master Pro • Smart Task Manager</title>
   <style>
     * {
       margin: 0;
@@ -13,55 +13,52 @@
     }
 
     body {
-      background: linear-gradient(145deg, #f0f4fe 0%, #e6edf7 100%);
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
       min-height: 100vh;
-      padding: 2rem 1.25rem;
+      padding: 1.5rem;
     }
 
-    /* main app card */
     .app-container {
-      max-width: 680px;
+      max-width: 800px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(0px);
+      background: white;
       border-radius: 2rem;
-      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
       overflow: hidden;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s;
     }
 
-    /* header area */
+    /* header */
     .app-header {
-      background: #1e293b;
-      padding: 1.8rem 2rem 1.5rem 2rem;
+      background: linear-gradient(110deg, #0f172a, #1e293b);
+      padding: 1.8rem 2rem;
       color: white;
-      border-bottom: 1px solid #334155;
     }
 
     .app-header h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+      font-size: 2rem;
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
     }
 
-    .app-header h1 span {
+    .badge-pro {
       background: #facc15;
-      font-size: 1.5rem;
-      padding: 0.2rem 0.6rem;
-      border-radius: 60px;
       color: #0f172a;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
     }
 
     .sub {
-      font-size: 0.85rem;
-      color: #a0afc0;
+      font-size: 0.8rem;
+      color: #94a3b8;
       margin-top: 0.5rem;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
@@ -71,43 +68,45 @@
       padding: 0.8rem 2rem;
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #cbd5e1;
       border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .stats-row span strong {
       color: #facc15;
-      font-weight: 600;
     }
 
-    /* main content */
+    /* main area */
     .app-main {
-      padding: 1.8rem 2rem 2rem 2rem;
+      padding: 1.8rem 2rem;
     }
 
-    /* add task form */
+    /* advanced form */
     .task-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
       background: #f8fafc;
-      padding: 0.8rem;
-      border-radius: 2rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      padding: 1.2rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.5rem;
       border: 1px solid #e2e8f0;
     }
 
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
     .task-input {
-      flex: 1;
-      padding: 0.9rem 1.2rem;
+      flex: 2;
+      padding: 0.8rem 1rem;
       border: 1px solid #cbd5e1;
-      border-radius: 2rem;
-      font-size: 1rem;
-      background: white;
+      border-radius: 1rem;
+      font-size: 0.95rem;
       outline: none;
-      transition: all 0.2s;
     }
 
     .task-input:focus {
@@ -115,32 +114,73 @@
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
     }
 
+    select, input[type="date"] {
+      padding: 0.8rem;
+      border-radius: 1rem;
+      border: 1px solid #cbd5e1;
+      background: white;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .priority-select {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .date-input {
+      flex: 1;
+      min-width: 130px;
+    }
+
     .add-btn {
       background: linear-gradient(95deg, #3b82f6, #2563eb);
       border: none;
-      padding: 0 1.8rem;
-      border-radius: 2rem;
+      padding: 0 1.5rem;
+      border-radius: 1rem;
       color: white;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: transform 0.1s, background 0.2s;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s;
     }
 
     .add-btn:hover {
-      background: linear-gradient(95deg, #2563eb, #1d4ed8);
-      transform: scale(0.96);
+      transform: scale(0.97);
+      background: #1d4ed8;
+    }
+
+    /* search + export bar */
+    .action-bar {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 2;
+      padding: 0.7rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #cbd5e1;
+      background: white;
+    }
+
+    .export-btn {
+      background: #334155;
+      border: none;
+      padding: 0 1rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.8rem;
     }
 
     /* filter bar */
     .filter-bar {
       display: flex;
-      gap: 0.6rem;
-      margin-bottom: 1.8rem;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
       flex-wrap: wrap;
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 0.8rem;
@@ -151,22 +191,16 @@
       border: none;
       padding: 0.4rem 1rem;
       font-size: 0.8rem;
-      font-weight: 500;
       border-radius: 40px;
       cursor: pointer;
-      color: #475569;
-      transition: all 0.2s;
+      transition: 0.2s;
+      color: #334155;
     }
 
     .filter-btn.active {
       background: #e2e8f0;
-      color: #0f172a;
       font-weight: 600;
-      box-shadow: inset 0 0 0px 1px #cbd5e1;
-    }
-
-    .filter-btn:hover:not(.active) {
-      background: #f1f5f9;
+      color: #0f172a;
     }
 
     /* task list */
@@ -174,468 +208,486 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      max-height: 420px;
+      gap: 0.8rem;
+      max-height: 460px;
       overflow-y: auto;
       padding-right: 0.2rem;
     }
 
-    .tasks-list::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .tasks-list::-webkit-scrollbar-track {
-      background: #e9ecef;
-      border-radius: 10px;
-    }
-
-    .tasks-list::-webkit-scrollbar-thumb {
-      background: #a0afc0;
-      border-radius: 10px;
-    }
-
-    /* single task card */
-    .task-item {
+    .task-card {
       background: white;
       border-radius: 1.2rem;
-      padding: 0.9rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      border: 1px solid #e9edf2;
+      padding: 1rem;
+      border-left: 6px solid;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       transition: all 0.2s;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      border: 1px solid #edf2f7;
+      border-left-width: 6px;
     }
 
-    .task-item:hover {
-      border-color: #cbd5e1;
-      background: #fefefe;
-      box-shadow: 0 8px 15px -10px rgba(0, 0, 0, 0.1);
-    }
+    .priority-high { border-left-color: #ef4444; }
+    .priority-medium { border-left-color: #f59e0b; }
+    .priority-low { border-left-color: #10b981; }
 
-    .task-left {
+    .task-header {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
-      flex: 1;
+      gap: 0.7rem;
+      flex-wrap: wrap;
     }
 
     .task-check {
-      width: 1.4rem;
-      height: 1.4rem;
+      width: 1.3rem;
+      height: 1.3rem;
       cursor: pointer;
       accent-color: #3b82f6;
-      transform: scale(1.1);
     }
 
     .task-text {
-      font-size: 1rem;
-      font-weight: 500;
-      color: #0f172a;
-      word-break: break-word;
+      font-weight: 600;
       flex: 1;
-      transition: color 0.1s;
+      font-size: 0.95rem;
+      color: #0f172a;
     }
 
-    .task-item.completed .task-text {
+    .completed-task .task-text {
       text-decoration: line-through;
       color: #94a3b8;
     }
 
-    .task-date {
-      font-size: 0.7rem;
-      background: #f1f5f9;
+    .priority-tag {
+      font-size: 0.65rem;
       padding: 0.2rem 0.6rem;
       border-radius: 40px;
+      font-weight: 600;
+    }
+
+    .tag-high { background: #fee2e2; color: #b91c1c; }
+    .tag-medium { background: #ffedd5; color: #b45309; }
+    .tag-low { background: #d1fae5; color: #065f46; }
+
+    .task-meta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.6rem;
+      margin-left: 2rem;
+      font-size: 0.7rem;
       color: #475569;
-      white-space: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .due-date {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .overdue {
+      color: #dc2626;
+      font-weight: 600;
     }
 
     .delete-btn {
       background: transparent;
       border: none;
-      font-size: 1.4rem;
       cursor: pointer;
-      color: #94a3b8;
-      transition: all 0.15s;
-      width: 32px;
-      height: 32px;
+      font-size: 1.2rem;
+      margin-left: auto;
+      padding: 0.2rem 0.6rem;
       border-radius: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .delete-btn:hover {
       background: #fee2e2;
       color: #dc2626;
-      transform: scale(1.05);
     }
 
-    /* empty state */
     .empty-state {
       text-align: center;
-      padding: 2.5rem 1rem;
-      color: #6c757d;
-      background: #fefce8;
+      padding: 2rem;
+      background: #faf9fe;
       border-radius: 1.5rem;
-      margin-top: 0.5rem;
     }
 
-    .empty-state p {
-      font-size: 0.95rem;
-    }
-
-    /* footer */
     .app-footer {
       background: #f1f5f9;
-      padding: 1rem 2rem;
+      padding: 0.8rem;
       text-align: center;
       font-size: 0.7rem;
-      color: #475569;
-      border-top: 1px solid #e2e8f0;
     }
 
-    button {
-      user-select: none;
-    }
-
-    @media (max-width: 520px) {
-      .app-main {
-        padding: 1.2rem;
-      }
-      .task-form {
-        flex-direction: column;
-      }
-      .add-btn {
-        justify-content: center;
-        padding: 0.8rem;
-      }
-      .task-item {
-        flex-wrap: wrap;
-      }
-      .task-date {
-        margin-left: 2.3rem;
-      }
+    @media (max-width: 550px) {
+      .app-main { padding: 1rem; }
+      .form-row { flex-direction: column; }
+      .add-btn { padding: 0.7rem; }
     }
   </style>
 </head>
 <body>
-
 <div class="app-container">
   <div class="app-header">
-    <h1>
-      📋 Task Master
-      <span>JS</span>
-    </h1>
-    <div class="sub">
-      <span>⚡ organize your day</span>
-      <span>💾 auto-save</span>
-    </div>
+    <h1>✅ Task Master <span class="badge-pro">PRO</span></h1>
+    <div class="sub">📌 priorities • due dates • search • export data</div>
   </div>
   <div class="stats-row" id="statsRow">
     <span>📋 Total: <strong id="totalCount">0</strong></span>
-    <span>✅ Completed: <strong id="completedCount">0</strong></span>
+    <span>✅ Done: <strong id="completedCount">0</strong></span>
     <span>⏳ Pending: <strong id="pendingCount">0</strong></span>
+    <span>⚠️ Overdue: <strong id="overdueCount">0</strong></span>
   </div>
 
   <div class="app-main">
-    <!-- form to add new task -->
+    <!-- Enhanced form with priority + due date -->
     <div class="task-form">
-      <input type="text" id="taskInput" class="task-input" placeholder="Write a new task... e.g., 'Buy groceries' ✍️" autocomplete="off">
-      <button id="addTaskBtn" class="add-btn">➕ Add task</button>
+      <div class="form-row">
+        <input type="text" id="taskInput" class="task-input" placeholder="Write task... e.g., 'Finish report'" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <select id="prioritySelect" class="priority-select">
+          <option value="low">🟢 Low priority</option>
+          <option value="medium" selected>🟠 Medium priority</option>
+          <option value="high">🔴 High priority</option>
+        </select>
+        <input type="date" id="dueDateInput" class="date-input">
+        <button id="addTaskBtn" class="add-btn">➕ Add task</button>
+      </div>
     </div>
 
-    <!-- filter buttons -->
+    <!-- Global search & export -->
+    <div class="action-bar">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search tasks by name...">
+      <button id="exportBtn" class="export-btn">📎 Export JSON</button>
+    </div>
+
+    <!-- Filters (All / Pending / Completed / Overdue) -->
     <div class="filter-bar">
-      <button data-filter="all" class="filter-btn active">📌 All</button>
+      <button data-filter="all" class="filter-btn active">📋 All</button>
       <button data-filter="pending" class="filter-btn">⏳ Pending</button>
       <button data-filter="completed" class="filter-btn">✅ Completed</button>
+      <button data-filter="overdue" class="filter-btn">⚠️ Overdue</button>
     </div>
 
-    <!-- dynamic task list -->
     <ul class="tasks-list" id="tasksList">
-      <li class="empty-state">
-        <p>✨ No tasks yet. Add your first task above!</p>
-      </li>
+      <li class="empty-state">✨ Add tasks with priority & due date!</li>
     </ul>
   </div>
-
   <div class="app-footer">
-    <span>🗑️ Click ❌ to delete • ✔️ Check to complete • Data stored in your browser (localStorage)</span>
+    💾 Auto-save | ⭐ Priority colors | 📅 Due date reminders | 🔎 Instant search
   </div>
 </div>
 
 <script>
-  // ---------- TASK MANAGER APP (VANILLA JS) ----------
-  // Features: add, delete, toggle complete, filter (all/pending/completed)
-  // Persistence: localStorage automatically saves and loads tasks.
-  // Also includes timestamp for each task (creation date)
-
-  // ----- Model
-  let tasks = [];        // array of task objects { id, text, completed, createdAt }
-  let currentFilter = "all";   // 'all', 'pending', 'completed'
+  // ---------- TASK MASTER PRO (advanced features) ----------
+  // Features: priority (high/medium/low), due date, search, export JSON, overdue detection, filters
+  let tasks = [];
+  let currentFilter = "all";
+  let searchQuery = "";
 
   // DOM elements
   const tasksContainer = document.getElementById("tasksList");
   const taskInput = document.getElementById("taskInput");
+  const prioritySelect = document.getElementById("prioritySelect");
+  const dueDateInput = document.getElementById("dueDateInput");
   const addBtn = document.getElementById("addTaskBtn");
+  const searchInput = document.getElementById("searchInput");
+  const exportBtn = document.getElementById("exportBtn");
   const totalSpan = document.getElementById("totalCount");
   const completedSpan = document.getElementById("completedCount");
   const pendingSpan = document.getElementById("pendingCount");
+  const overdueSpan = document.getElementById("overdueCount");
   const filterBtns = document.querySelectorAll(".filter-btn");
 
-  // Helper: save tasks to localStorage
+  // Helper: save to localStorage
   function persistTasks() {
-    localStorage.setItem("taskMasterApp", JSON.stringify(tasks));
+    localStorage.setItem("taskMasterPro", JSON.stringify(tasks));
   }
 
-  // Helper: load tasks from localStorage (initial data)
+  // load initial data + demo tasks with due dates
   function loadTasksFromStorage() {
-    const stored = localStorage.getItem("taskMasterApp");
+    const stored = localStorage.getItem("taskMasterPro");
     if (stored) {
       try {
         tasks = JSON.parse(stored);
-        // ensure every task has a valid 'completed' field and createdAt (migration)
         tasks = tasks.map(t => ({
-          id: t.id || Date.now() + Math.random(),
-          text: t.text || "Untitled",
-          completed: t.completed === true,
+          id: t.id,
+          text: t.text,
+          completed: t.completed || false,
+          priority: t.priority || "medium",
+          dueDate: t.dueDate || null,
           createdAt: t.createdAt || new Date().toISOString()
         }));
       } catch(e) { tasks = []; }
-    } else {
-      // seed with a couple of demo tasks to showcase the app
+    } 
+    if (!tasks.length) {
+      // seed demo tasks (showcase features)
+      const today = new Date().toISOString().slice(0,10);
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0,10);
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0,10);
       tasks = [
-        {
-          id: 1001,
-          text: "⭐ Explore the Task Master app",
-          completed: false,
-          createdAt: new Date().toISOString()
-        },
-        {
-          id: 1002,
-          text: "✅ Complete a task by checking the box",
-          completed: true,
-          createdAt: new Date(Date.now() - 86400000).toISOString()
-        },
-        {
-          id: 1003,
-          text: "📁 Add your own tasks — they persist after refresh",
-          completed: false,
-          createdAt: new Date().toISOString()
-        }
+        { id: 1001, text: "✨ Review project proposal", completed: false, priority: "high", dueDate: tomorrow, createdAt: new Date().toISOString() },
+        { id: 1002, text: "📞 Call the design team", completed: false, priority: "medium", dueDate: today, createdAt: new Date().toISOString() },
+        { id: 1003, text: "🧹 Tidy workspace", completed: true, priority: "low", dueDate: yesterday, createdAt: new Date().toISOString() },
+        { id: 1004, text: "📊 Prepare monthly report", completed: false, priority: "high", dueDate: yesterday, createdAt: new Date().toISOString() },
+        { id: 1005, text: "💡 Learn new feature (Priority & Due Date)", completed: false, priority: "medium", dueDate: tomorrow, createdAt: new Date().toISOString() }
       ];
       persistTasks();
     }
   }
 
-  // update stats (total, completed, pending)
+  // helper: check if task is overdue (pending & dueDate < today)
+  function isOverdue(task) {
+    if (!task.dueDate || task.completed) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const due = new Date(task.dueDate);
+    due.setHours(0, 0, 0, 0);
+    return due < today;
+  }
+
+  // update stats (including overdue count)
   function updateStats() {
     const total = tasks.length;
-    const completed = tasks.filter(t => t.completed === true).length;
+    const completed = tasks.filter(t => t.completed).length;
     const pending = total - completed;
+    const overdueTasks = tasks.filter(t => !t.completed && t.dueDate && new Date(t.dueDate) < new Date().setHours(0,0,0,0)).length;
     totalSpan.textContent = total;
     completedSpan.textContent = completed;
     pendingSpan.textContent = pending;
+    overdueSpan.textContent = overdueTasks;
   }
 
-  // render tasks based on currentFilter
-  function renderTasks() {
-    if (!tasksContainer) return;
-
-    // 1. filter tasks based on current filter value
-    let filteredTasks = [];
-    if (currentFilter === "all") {
-      filteredTasks = [...tasks];
-    } else if (currentFilter === "pending") {
-      filteredTasks = tasks.filter(t => !t.completed);
-    } else if (currentFilter === "completed") {
-      filteredTasks = tasks.filter(t => t.completed === true);
+  // filter & search logic
+  function getFilteredTasks() {
+    let filtered = [...tasks];
+    // 1) search by text (case insensitive)
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.trim().toLowerCase();
+      filtered = filtered.filter(t => t.text.toLowerCase().includes(query));
     }
 
-    // 2. sort by creation date (optional: newest first? show newer first)
-    // but keep natural order with newest on bottom? Let's sort desc by createdAt (newer first)
-    filteredTasks.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    // 2) filter state (all, pending, completed, overdue)
+    if (currentFilter === "pending") {
+      filtered = filtered.filter(t => !t.completed);
+    } else if (currentFilter === "completed") {
+      filtered = filtered.filter(t => t.completed);
+    } else if (currentFilter === "overdue") {
+      filtered = filtered.filter(t => !t.completed && t.dueDate && new Date(t.dueDate) < new Date().setHours(0,0,0,0));
+    }
+    // "all" shows everything
 
-    // 3. clear container and build new list
+    // sort: overdue first (for pending), then by priority high>medium>low, then by due date asc
+    filtered.sort((a, b) => {
+      // show overdue tasks first only if current filter is 'pending' or 'all', but not 'completed'
+      const aOverdue = (!a.completed && a.dueDate && new Date(a.dueDate) < new Date().setHours(0,0,0,0));
+      const bOverdue = (!b.completed && b.dueDate && new Date(b.dueDate) < new Date().setHours(0,0,0,0));
+      if (aOverdue && !bOverdue) return -1;
+      if (!aOverdue && bOverdue) return 1;
+      // priority order: high=3, medium=2, low=1
+      const priorityWeight = { high: 3, medium: 2, low: 1 };
+      const weightA = priorityWeight[a.priority] || 2;
+      const weightB = priorityWeight[b.priority] || 2;
+      if (weightA !== weightB) return weightB - weightA;
+      // then earlier due date first
+      if (a.dueDate && b.dueDate) return new Date(a.dueDate) - new Date(b.dueDate);
+      if (a.dueDate && !b.dueDate) return -1;
+      if (!a.dueDate && b.dueDate) return 1;
+      return 0;
+    });
+    return filtered;
+  }
+
+  // render tasks with priority badges, due dates, overdue warning
+  function renderTasks() {
+    if (!tasksContainer) return;
+    const filtered = getFilteredTasks();
+
     tasksContainer.innerHTML = "";
-
-    if (filteredTasks.length === 0) {
-      // empty state message based on filter type
-      let emptyMsg = "✨ No tasks match this filter.";
-      if (currentFilter === "all") emptyMsg = "📭 You have no tasks. Create one above!";
-      if (currentFilter === "pending") emptyMsg = "🎉 No pending tasks! Great job.";
-      if (currentFilter === "completed") emptyMsg = "🏆 No completed tasks yet. Finish something!";
+    if (filtered.length === 0) {
+      let msg = "✨ No tasks match.";
+      if (searchQuery) msg = "🔍 No results for your search.";
+      else if (currentFilter === "overdue") msg = "🎉 No overdue tasks! Great job.";
+      else if (currentFilter === "pending") msg = "🏆 All caught up! No pending tasks.";
+      else if (currentFilter === "completed") msg = "✅ Completed tasks will appear here.";
       const emptyLi = document.createElement("li");
       emptyLi.className = "empty-state";
-      emptyLi.innerHTML = `<p>${emptyMsg}</p>`;
+      emptyLi.innerHTML = `<p>${msg}</p>`;
       tasksContainer.appendChild(emptyLi);
       updateStats();
       return;
     }
 
-    // loop and create each task element
-    filteredTasks.forEach(task => {
+    filtered.forEach(task => {
       const li = document.createElement("li");
-      li.className = `task-item ${task.completed ? "completed" : ""}`;
-      li.dataset.id = task.id;
+      li.className = `task-card priority-${task.priority} ${task.completed ? "completed-task" : ""}`;
 
-      // left section (checkbox + text)
-      const leftDiv = document.createElement("div");
-      leftDiv.className = "task-left";
+      // header row: checkbox + title + delete
+      const headerDiv = document.createElement("div");
+      headerDiv.className = "task-header";
 
       const checkBox = document.createElement("input");
       checkBox.type = "checkbox";
       checkBox.checked = task.completed;
       checkBox.className = "task-check";
-      // event toggle completion
-      checkBox.addEventListener("change", (e) => {
-        e.stopPropagation();
-        toggleComplete(task.id);
-      });
+      checkBox.addEventListener("change", () => toggleComplete(task.id));
 
       const textSpan = document.createElement("span");
       textSpan.className = "task-text";
       textSpan.textContent = task.text;
 
-      // date display (formatted)
-      const dateSpan = document.createElement("span");
-      dateSpan.className = "task-date";
-      const taskDate = new Date(task.createdAt);
-      const formattedDate = `${taskDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
-      dateSpan.textContent = formattedDate;
+      const priorityTag = document.createElement("span");
+      priorityTag.className = `priority-tag tag-${task.priority}`;
+      priorityTag.textContent = task.priority === "high" ? "🔴 High" : (task.priority === "medium" ? "🟠 Medium" : "🟢 Low");
 
-      leftDiv.appendChild(checkBox);
-      leftDiv.appendChild(textSpan);
-      
-      // actions container (delete button)
       const deleteBtn = document.createElement("button");
-      deleteBtn.innerHTML = "❌";
+      deleteBtn.innerHTML = "🗑️";
       deleteBtn.className = "delete-btn";
-      deleteBtn.title = "Delete task";
-      deleteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        deleteTaskById(task.id);
-      });
+      deleteBtn.addEventListener("click", () => deleteTask(task.id));
 
-      li.appendChild(leftDiv);
-      li.appendChild(dateSpan);
-      li.appendChild(deleteBtn);
-      
+      headerDiv.appendChild(checkBox);
+      headerDiv.appendChild(textSpan);
+      headerDiv.appendChild(priorityTag);
+      headerDiv.appendChild(deleteBtn);
+
+      // meta row: due date & overdue warning
+      const metaDiv = document.createElement("div");
+      metaDiv.className = "task-meta";
+
+      if (task.dueDate) {
+        const dueSpan = document.createElement("span");
+        dueSpan.className = "due-date";
+        const dueDateObj = new Date(task.dueDate);
+        const formatted = dueDateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        dueSpan.innerHTML = `📅 Due: ${formatted}`;
+        if (!task.completed && isOverdue(task)) {
+          const warning = document.createElement("span");
+          warning.className = "overdue";
+          warning.innerHTML = " ⚠️ OVERDUE";
+          dueSpan.appendChild(warning);
+        }
+        metaDiv.appendChild(dueSpan);
+      } else {
+        const noDateSpan = document.createElement("span");
+        noDateSpan.innerHTML = "📅 No due date";
+        metaDiv.appendChild(noDateSpan);
+      }
+
+      li.appendChild(headerDiv);
+      li.appendChild(metaDiv);
       tasksContainer.appendChild(li);
     });
-
     updateStats();
   }
 
-  // toggle task completion
+  // toggle complete
   function toggleComplete(taskId) {
-    const taskIndex = tasks.findIndex(t => t.id == taskId);
-    if (taskIndex !== -1) {
-      tasks[taskIndex].completed = !tasks[taskIndex].completed;
-      persistTasks();
-      renderTasks();      // re-render with updated filter
-    }
-  }
-
-  // add new task
-  function addNewTask() {
-    let newTaskText = taskInput.value.trim();
-    if (newTaskText === "") {
-      // subtle alert style: highlight input
-      taskInput.style.borderColor = "#ef4444";
-      setTimeout(() => { taskInput.style.borderColor = "#cbd5e1"; }, 800);
-      return;
-    }
-    // reset border
-    taskInput.style.borderColor = "#cbd5e1";
-
-    const newTask = {
-      id: Date.now() + Math.floor(Math.random() * 10000),
-      text: newTaskText,
-      completed: false,
-      createdAt: new Date().toISOString()
-    };
-    tasks.unshift(newTask);   // add at beginning to appear on top
-    persistTasks();
-    taskInput.value = "";     // clear input
-    // if current filter is completed but we added pending task, maybe automatically show all? but UX wise keep filter.
-    // To be user friendly: If filter is "completed" and we added a pending task, user might not see it. 
-    // So optionally if filter is completed, we can switch to "all"? better keep but notify?
-    if (currentFilter === "completed") {
-      // but we can just re-render: the new pending won't appear in completed view. but user can change filter.
-      // we briefly show a small inline notification? render anyway.
-    }
-    renderTasks();
-    // scroll to top of list
-    if (tasksContainer.firstChild) {
-      tasksContainer.scrollTop = 0;
-    }
-  }
-
-  // delete task by id
-  function deleteTaskById(taskId) {
-    // confirm? optional but smoother - small native confirm but not intrusive.
-    const taskToDelete = tasks.find(t => t.id == taskId);
-    if (!taskToDelete) return;
-    // gentle confirm (optional)
-    if (confirm(`Delete task: "${taskToDelete.text}"?`)) {
-      tasks = tasks.filter(t => t.id != taskId);
+    const task = tasks.find(t => t.id === taskId);
+    if (task) {
+      task.completed = !task.completed;
       persistTasks();
       renderTasks();
     }
   }
 
-  // filter change handler
+  // add new task with priority & due date
+  function addTask() {
+    let text = taskInput.value.trim();
+    if (text === "") {
+      taskInput.style.borderColor = "#ef4444";
+      setTimeout(() => taskInput.style.borderColor = "#cbd5e1", 800);
+      return;
+    }
+    const priority = prioritySelect.value;
+    let dueDate = dueDateInput.value;
+    if (dueDate === "") dueDate = null;
+
+    const newTask = {
+      id: Date.now() + Math.floor(Math.random() * 10000),
+      text: text,
+      completed: false,
+      priority: priority,
+      dueDate: dueDate,
+      createdAt: new Date().toISOString()
+    };
+    tasks.push(newTask);
+    persistTasks();
+    taskInput.value = "";
+    dueDateInput.value = "";
+    prioritySelect.value = "medium";
+    renderTasks();
+    tasksContainer.scrollTop = 0;
+  }
+
+  // delete task with confirmation
+  function deleteTask(taskId) {
+    const task = tasks.find(t => t.id === taskId);
+    if (task && confirm(`Delete "${task.text}"?`)) {
+      tasks = tasks.filter(t => t.id !== taskId);
+      persistTasks();
+      renderTasks();
+    }
+  }
+
+  // Export tasks as JSON file
+  function exportToJSON() {
+    const dataToExport = tasks.map(t => ({
+      id: t.id,
+      text: t.text,
+      completed: t.completed,
+      priority: t.priority,
+      dueDate: t.dueDate,
+      createdAt: t.createdAt
+    }));
+    const dataStr = JSON.stringify(dataToExport, null, 2);
+    const blob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `taskmaster_export_${new Date().toISOString().slice(0,19)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // set filter and re-render
   function setFilter(filterType) {
     currentFilter = filterType;
-    // update active class on buttons
     filterBtns.forEach(btn => {
-      const filterValue = btn.getAttribute("data-filter");
-      if (filterValue === filterType) {
-        btn.classList.add("active");
-      } else {
-        btn.classList.remove("active");
-      }
-    });
-    renderTasks();
-  }
-
-  // Event listeners initialization and extra UI helpers
-  function initEventListeners() {
-    addBtn.addEventListener("click", addNewTask);
-    taskInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addNewTask();
-      }
-    });
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        const filterType = btn.getAttribute("data-filter");
-        if (filterType) setFilter(filterType);
-      });
-    });
-  }
-
-  // additional realtime stats update when needed (render already includes it)
-  function startApp() {
-    loadTasksFromStorage();
-    initEventListeners();
-    // initial render with filter 'all'
-    currentFilter = "all";
-    // ensure active button matches
-    filterBtns.forEach(btn => {
-      if (btn.getAttribute("data-filter") === "all") btn.classList.add("active");
+      const val = btn.getAttribute("data-filter");
+      if (val === filterType) btn.classList.add("active");
       else btn.classList.remove("active");
     });
     renderTasks();
   }
 
-  // run the app
+  // event binding and search listener
+  function initEvents() {
+    addBtn.addEventListener("click", addTask);
+    taskInput.addEventListener("keypress", (e) => { if (e.key === "Enter") addTask(); });
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTasks();
+    });
+    exportBtn.addEventListener("click", exportToJSON);
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const filterType = btn.getAttribute("data-filter");
+        setFilter(filterType);
+      });
+    });
+  }
+
+  // optional: set default due date to tomorrow? not needed; user picks.
+  function startApp() {
+    loadTasksFromStorage();
+    initEvents();
+    currentFilter = "all";
+    searchQuery = "";
+    searchInput.value = "";
+    renderTasks();
+  }
+
   startApp();
 </script>
 </body>
