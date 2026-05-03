@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Task Master • JS Productivity App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f4fe 0%, #e6edf7 100%);
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+    }
+
+    /* main app card */
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    /* header area */
+    .app-header {
+      background: #1e293b;
+      padding: 1.8rem 2rem 1.5rem 2rem;
+      color: white;
+      border-bottom: 1px solid #334155;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .app-header h1 span {
+      background: #facc15;
+      font-size: 1.5rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 60px;
+      color: #0f172a;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: #a0afc0;
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* stats row */
+    .stats-row {
+      background: #0f172a;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      border-bottom: 1px solid #334155;
+    }
+
+    .stats-row span strong {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    /* main content */
+    .app-main {
+      padding: 1.8rem 2rem 2rem 2rem;
+    }
+
+    /* add task form */
+    .task-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      background: #f8fafc;
+      padding: 0.8rem;
+      border-radius: 2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e2e8f0;
+    }
+
+    .task-input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 2rem;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .task-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .add-btn {
+      background: linear-gradient(95deg, #3b82f6, #2563eb);
+      border: none;
+      padding: 0 1.8rem;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.1s, background 0.2s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .add-btn:hover {
+      background: linear-gradient(95deg, #2563eb, #1d4ed8);
+      transform: scale(0.96);
+    }
+
+    /* filter bar */
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.8rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 40px;
+      cursor: pointer;
+      color: #475569;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: inset 0 0 0px 1px #cbd5e1;
+    }
+
+    .filter-btn:hover:not(.active) {
+      background: #f1f5f9;
+    }
+
+    /* task list */
+    .tasks-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .tasks-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .tasks-list::-webkit-scrollbar-track {
+      background: #e9ecef;
+      border-radius: 10px;
+    }
+
+    .tasks-list::-webkit-scrollbar-thumb {
+      background: #a0afc0;
+      border-radius: 10px;
+    }
+
+    /* single task card */
+    .task-item {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      border: 1px solid #e9edf2;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .task-item:hover {
+      border-color: #cbd5e1;
+      background: #fefefe;
+      box-shadow: 0 8px 15px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex: 1;
+    }
+
+    .task-check {
+      width: 1.4rem;
+      height: 1.4rem;
+      cursor: pointer;
+      accent-color: #3b82f6;
+      transform: scale(1.1);
+    }
+
+    .task-text {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0f172a;
+      word-break: break-word;
+      flex: 1;
+      transition: color 0.1s;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .task-date {
+      font-size: 0.7rem;
+      background: #f1f5f9;
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: all 0.15s;
+      width: 32px;
+      height: 32px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+      color: #dc2626;
+      transform: scale(1.05);
+    }
+
+    /* empty state */
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #6c757d;
+      background: #fefce8;
+      border-radius: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .empty-state p {
+      font-size: 0.95rem;
+    }
+
+    /* footer */
+    .app-footer {
+      background: #f1f5f9;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #475569;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    button {
+      user-select: none;
+    }
+
+    @media (max-width: 520px) {
+      .app-main {
+        padding: 1.2rem;
+      }
+      .task-form {
+        flex-direction: column;
+      }
+      .add-btn {
+        justify-content: center;
+        padding: 0.8rem;
+      }
+      .task-item {
+        flex-wrap: wrap;
+      }
+      .task-date {
+        margin-left: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="app-header">
+    <h1>
+      📋 Task Master
+      <span>JS</span>
+    </h1>
+    <div class="sub">
+      <span>⚡ organize your day</span>
+      <span>💾 auto-save</span>
+    </div>
+  </div>
+  <div class="stats-row" id="statsRow">
+    <span>📋 Total: <strong id="totalCount">0</strong></span>
+    <span>✅ Completed: <strong id="completedCount">0</strong></span>
+    <span>⏳ Pending: <strong id="pendingCount">0</strong></span>
+  </div>
+
+  <div class="app-main">
+    <!-- form to add new task -->
+    <div class="task-form">
+      <input type="text" id="taskInput" class="task-input" placeholder="Write a new task... e.g., 'Buy groceries' ✍️" autocomplete="off">
+      <button id="addTaskBtn" class="add-btn">➕ Add task</button>
+    </div>
+
+    <!-- filter buttons -->
+    <div class="filter-bar">
+      <button data-filter="all" class="filter-btn active">📌 All</button>
+      <button data-filter="pending" class="filter-btn">⏳ Pending</button>
+      <button data-filter="completed" class="filter-btn">✅ Completed</button>
+    </div>
+
+    <!-- dynamic task list -->
+    <ul class="tasks-list" id="tasksList">
+      <li class="empty-state">
+        <p>✨ No tasks yet. Add your first task above!</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="app-footer">
+    <span>🗑️ Click ❌ to delete • ✔️ Check to complete • Data stored in your browser (localStorage)</span>
+  </div>
+</div>
+
+<script>
+  // ---------- TASK MANAGER APP (VANILLA JS) ----------
+  // Features: add, delete, toggle complete, filter (all/pending/completed)
+  // Persistence: localStorage automatically saves and loads tasks.
+  // Also includes timestamp for each task (creation date)
+
+  // ----- Model
+  let tasks = [];        // array of task objects { id, text, completed, createdAt }
+  let currentFilter = "all";   // 'all', 'pending', 'completed'
+
+  // DOM elements
+  const tasksContainer = document.getElementById("tasksList");
+  const taskInput = document.getElementById("taskInput");
+  const addBtn = document.getElementById("addTaskBtn");
+  const totalSpan = document.getElementById("totalCount");
+  const completedSpan = document.getElementById("completedCount");
+  const pendingSpan = document.getElementById("pendingCount");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+
+  // Helper: save tasks to localStorage
+  function persistTasks() {
+    localStorage.setItem("taskMasterApp", JSON.stringify(tasks));
+  }
+
+  // Helper: load tasks from localStorage (initial data)
+  function loadTasksFromStorage() {
+    const stored = localStorage.getItem("taskMasterApp");
+    if (stored) {
+      try {
+        tasks = JSON.parse(stored);
+        // ensure every task has a valid 'completed' field and createdAt (migration)
+        tasks = tasks.map(t => ({
+          id: t.id || Date.now() + Math.random(),
+          text: t.text || "Untitled",
+          completed: t.completed === true,
+          createdAt: t.createdAt || new Date().toISOString()
+        }));
+      } catch(e) { tasks = []; }
+    } else {
+      // seed with a couple of demo tasks to showcase the app
+      tasks = [
+        {
+          id: 1001,
+          text: "⭐ Explore the Task Master app",
+          completed: false,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 1002,
+          text: "✅ Complete a task by checking the box",
+          completed: true,
+          createdAt: new Date(Date.now() - 86400000).toISOString()
+        },
+        {
+          id: 1003,
+          text: "📁 Add your own tasks — they persist after refresh",
+          completed: false,
+          createdAt: new Date().toISOString()
+        }
+      ];
+      persistTasks();
+    }
+  }
+
+  // update stats (total, completed, pending)
+  function updateStats() {
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.completed === true).length;
+    const pending = total - completed;
+    totalSpan.textContent = total;
+    completedSpan.textContent = completed;
+    pendingSpan.textContent = pending;
+  }
+
+  // render tasks based on currentFilter
+  function renderTasks() {
+    if (!tasksContainer) return;
+
+    // 1. filter tasks based on current filter value
+    let filteredTasks = [];
+    if (currentFilter === "all") {
+      filteredTasks = [...tasks];
+    } else if (currentFilter === "pending") {
+      filteredTasks = tasks.filter(t => !t.completed);
+    } else if (currentFilter === "completed") {
+      filteredTasks = tasks.filter(t => t.completed === true);
+    }
+
+    // 2. sort by creation date (optional: newest first? show newer first)
+    // but keep natural order with newest on bottom? Let's sort desc by createdAt (newer first)
+    filteredTasks.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    // 3. clear container and build new list
+    tasksContainer.innerHTML = "";
+
+    if (filteredTasks.length === 0) {
+      // empty state message based on filter type
+      let emptyMsg = "✨ No tasks match this filter.";
+      if (currentFilter === "all") emptyMsg = "📭 You have no tasks. Create one above!";
+      if (currentFilter === "pending") emptyMsg = "🎉 No pending tasks! Great job.";
+      if (currentFilter === "completed") emptyMsg = "🏆 No completed tasks yet. Finish something!";
+      const emptyLi = document.createElement("li");
+      emptyLi.className = "empty-state";
+      emptyLi.innerHTML = `<p>${emptyMsg}</p>`;
+      tasksContainer.appendChild(emptyLi);
+      updateStats();
+      return;
+    }
+
+    // loop and create each task element
+    filteredTasks.forEach(task => {
+      const li = document.createElement("li");
+      li.className = `task-item ${task.completed ? "completed" : ""}`;
+      li.dataset.id = task.id;
+
+      // left section (checkbox + text)
+      const leftDiv = document.createElement("div");
+      leftDiv.className = "task-left";
+
+      const checkBox = document.createElement("input");
+      checkBox.type = "checkbox";
+      checkBox.checked = task.completed;
+      checkBox.className = "task-check";
+      // event toggle completion
+      checkBox.addEventListener("change", (e) => {
+        e.stopPropagation();
+        toggleComplete(task.id);
+      });
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "task-text";
+      textSpan.textContent = task.text;
+
+      // date display (formatted)
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "task-date";
+      const taskDate = new Date(task.createdAt);
+      const formattedDate = `${taskDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+      dateSpan.textContent = formattedDate;
+
+      leftDiv.appendChild(checkBox);
+      leftDiv.appendChild(textSpan);
+      
+      // actions container (delete button)
+      const deleteBtn = document.createElement("button");
+      deleteBtn.innerHTML = "❌";
+      deleteBtn.className = "delete-btn";
+      deleteBtn.title = "Delete task";
+      deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteTaskById(task.id);
+      });
+
+      li.appendChild(leftDiv);
+      li.appendChild(dateSpan);
+      li.appendChild(deleteBtn);
+      
+      tasksContainer.appendChild(li);
+    });
+
+    updateStats();
+  }
+
+  // toggle task completion
+  function toggleComplete(taskId) {
+    const taskIndex = tasks.findIndex(t => t.id == taskId);
+    if (taskIndex !== -1) {
+      tasks[taskIndex].completed = !tasks[taskIndex].completed;
+      persistTasks();
+      renderTasks();      // re-render with updated filter
+    }
+  }
+
+  // add new task
+  function addNewTask() {
+    let newTaskText = taskInput.value.trim();
+    if (newTaskText === "") {
+      // subtle alert style: highlight input
+      taskInput.style.borderColor = "#ef4444";
+      setTimeout(() => { taskInput.style.borderColor = "#cbd5e1"; }, 800);
+      return;
+    }
+    // reset border
+    taskInput.style.borderColor = "#cbd5e1";
+
+    const newTask = {
+      id: Date.now() + Math.floor(Math.random() * 10000),
+      text: newTaskText,
+      completed: false,
+      createdAt: new Date().toISOString()
+    };
+    tasks.unshift(newTask);   // add at beginning to appear on top
+    persistTasks();
+    taskInput.value = "";     // clear input
+    // if current filter is completed but we added pending task, maybe automatically show all? but UX wise keep filter.
+    // To be user friendly: If filter is "completed" and we added a pending task, user might not see it. 
+    // So optionally if filter is completed, we can switch to "all"? better keep but notify?
+    if (currentFilter === "completed") {
+      // but we can just re-render: the new pending won't appear in completed view. but user can change filter.
+      // we briefly show a small inline notification? render anyway.
+    }
+    renderTasks();
+    // scroll to top of list
+    if (tasksContainer.firstChild) {
+      tasksContainer.scrollTop = 0;
+    }
+  }
+
+  // delete task by id
+  function deleteTaskById(taskId) {
+    // confirm? optional but smoother - small native confirm but not intrusive.
+    const taskToDelete = tasks.find(t => t.id == taskId);
+    if (!taskToDelete) return;
+    // gentle confirm (optional)
+    if (confirm(`Delete task: "${taskToDelete.text}"?`)) {
+      tasks = tasks.filter(t => t.id != taskId);
+      persistTasks();
+      renderTasks();
+    }
+  }
+
+  // filter change handler
+  function setFilter(filterType) {
+    currentFilter = filterType;
+    // update active class on buttons
+    filterBtns.forEach(btn => {
+      const filterValue = btn.getAttribute("data-filter");
+      if (filterValue === filterType) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+    renderTasks();
+  }
+
+  // Event listeners initialization and extra UI helpers
+  function initEventListeners() {
+    addBtn.addEventListener("click", addNewTask);
+    taskInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addNewTask();
+      }
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const filterType = btn.getAttribute("data-filter");
+        if (filterType) setFilter(filterType);
+      });
+    });
+  }
+
+  // additional realtime stats update when needed (render already includes it)
+  function startApp() {
+    loadTasksFromStorage();
+    initEventListeners();
+    // initial render with filter 'all'
+    currentFilter = "all";
+    // ensure active button matches
+    filterBtns.forEach(btn => {
+      if (btn.getAttribute("data-filter") === "all") btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderTasks();
+  }
+
+  // run the app
+  startApp();
+</script>
+</body>
+</html>
